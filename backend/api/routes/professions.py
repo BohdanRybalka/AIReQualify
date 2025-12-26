@@ -1,11 +1,3 @@
-"""
-API Routes for Professions.
-
-Endpoints:
-- GET /professions: List all professions
-- GET /professions/{id}: Get specific profession
-"""
-
 from fastapi import APIRouter, HTTPException, Depends
 from uuid import UUID
 
@@ -24,7 +16,6 @@ router = APIRouter(prefix="/professions", tags=["Professions"])
 
 
 def profession_to_response(profession: Profession) -> ProfessionResponse:
-    """Convert domain model to API response."""
     return ProfessionResponse(
         id=str(profession.id),
         name=profession.name,
@@ -46,12 +37,6 @@ def profession_to_response(profession: Profession) -> ProfessionResponse:
 def list_professions(
     repository: ProfessionRepository = Depends(get_profession_repository),
 ) -> ProfessionListResponse:
-    """
-    Get all professions.
-
-    Returns:
-        ProfessionListResponse: List of all professions
-    """
     professions = repository.get_all()
     profession_responses = [profession_to_response(p) for p in professions]
 
@@ -71,18 +56,6 @@ def get_profession(
     profession_id: str,
     repository: ProfessionRepository = Depends(get_profession_repository),
 ) -> ProfessionResponse:
-    """
-    Get specific profession by ID.
-
-    Args:
-        profession_id: UUID of the profession
-
-    Returns:
-        ProfessionResponse: Profession details
-
-    Raises:
-        HTTPException: 404 if profession not found
-    """
     try:
         profession_uuid = UUID(profession_id)
     except ValueError:

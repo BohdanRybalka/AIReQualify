@@ -1,12 +1,3 @@
-"""
-API Routes for Pathfinding (Core Feature).
-
-Endpoints:
-- POST /pathfinding/find-path: Find learning path between professions
-- POST /pathfinding/skill-path: Find path between specific skills
-- GET /pathfinding/graph: Get knowledge graph for visualization
-"""
-
 from fastapi import APIRouter, HTTPException, Depends, BackgroundTasks
 from uuid import UUID
 import logging
@@ -35,26 +26,15 @@ logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/pathfinding", tags=["Pathfinding"])
 
-# Global knowledge graph (built once at startup)
 _knowledge_graph: KnowledgeGraph = None
 
 
 def get_knowledge_graph() -> KnowledgeGraph:
-    """
-    Get or build knowledge graph (singleton).
-
-    Graph is built once and cached for performance.
-    In production, this could be:
-    - Pre-built and loaded from disk
-    - Refreshed periodically via background task
-    - Rebuilt when skills are updated
-    """
     global _knowledge_graph
 
     if _knowledge_graph is None:
         logger.info("Building knowledge graph (first request)...")
 
-        # Build graph using use case
         use_case = BuildKnowledgeGraphUseCase(
             skill_repository=get_skill_repository(),
             embedder=get_embedder(),
@@ -80,30 +60,12 @@ def find_learning_path(
     request: FindPathRequest,
     graph: KnowledgeGraph = Depends(get_knowledge_graph),
 ) -> LearningPathResponse:
-    """
-    Find optimal learning path.
-
-    This is the MAIN ENDPOINT demonstrating the scientific contribution.
-
-    Process:
-    1. Load profession definitions
-    2. Build knowledge graph (Vector Space Model)
-    3. Run A* pathfinding (Graph Theory)
-    4. Return detailed trajectory
-
-    Args:
-        request: Profession IDs and constraints
-
-    Returns:
-        LearningPathResponse: Complete learning path with metrics
-    """
     try:
         from_uuid = UUID(request.from_profession_id)
         to_uuid = UUID(request.to_profession_id)
     except ValueError:
         raise HTTPException(status_code=400, detail="Invalid UUID format")
 
-    # Execute use case
     use_case = FindLearningPathUseCase(
         profession_repository=get_profession_repository(),
         knowledge_graph=graph,
@@ -121,14 +83,12 @@ def find_learning_path(
                    "Try different professions or check skill compatibility.",
         )
 
-    # Convert to API response
     skill_repo = get_skill_repository()
     profession_repo = get_profession_repository()
 
     from_profession = profession_repo.get_by_id(from_uuid)
     to_profession = profession_repo.get_by_id(to_uuid)
 
-    # Get skill details for frontend
     skill_details = []
     for skill_id in learning_path.skill_sequence:
         skill = skill_repo.get_by_id(skill_id)
@@ -136,7 +96,6 @@ def find_learning_path(
             from backend.api.routes.skills import skill_to_response
             skill_details.append(skill_to_response(skill))
 
-    # Build transition responses
     transition_responses = []
     for transition in learning_path.transitions:
         from_skill = skill_repo.get_by_id(transition.from_skill_id)
@@ -156,7 +115,6 @@ def find_learning_path(
             )
         )
 
-    # Build milestone responses
     milestone_responses = [
         MilestoneResponse(**milestone)
         for milestone in learning_path.milestones
@@ -187,14 +145,6 @@ def find_skill_path(
     request: FindSkillPathRequest,
     graph: KnowledgeGraph = Depends(get_knowledge_graph),
 ) -> LearningPathResponse:
-    """
-    Find path between specific skills (micro-transition).
-
-    Useful for:
-    - Exploring skill relationships
-    - Understanding learning progression
-    - Testing pathfinding algorithm
-    """
     try:
         from_uuid = UUID(request.from_skill_id)
         to_uuid = UUID(request.to_skill_id)
@@ -214,7 +164,6 @@ def find_skill_path(
     if not learning_path:
         raise HTTPException(status_code=404, detail="No path found between skills")
 
-    # Similar conversion as above (simplified for skills)
     skill_repo = get_skill_repository()
 
     from_skill = skill_repo.get_by_id(from_uuid)
@@ -267,12 +216,6 @@ def find_skill_path(
 def get_graph_visualization(
     graph: KnowledgeGraph = Depends(get_knowledge_graph),
 ) -> KnowledgeGraphResponse:
-    """
-    Export knowledge graph for frontend visualization.
-
-    Returns:
-        KnowledgeGraphResponse: Nodes and edges for React Flow
-    """
     graph_data = graph.export_for_visualization()
     stats = graph.get_graph_stats()
 

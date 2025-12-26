@@ -23,14 +23,12 @@ export default function ProfessionSelector({
   const [toProfession, setToProfession] = useState<string>("")
   const [loadingProfessions, setLoadingProfessions] = useState(true)
 
-  // Load professions on mount
   useEffect(() => {
     async function loadProfessions() {
       try {
         const data = await api.getProfessions()
         setProfessions(data)
 
-        // Set default selections (Manual QA -> Automation QA)
         if (data.length >= 2) {
           setFromProfession(data[0].id)
           setToProfession(data[1].id)
@@ -78,7 +76,6 @@ export default function ProfessionSelector({
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
-        {/* From Profession */}
         <div className="space-y-2">
           <label className="text-sm font-medium">Current Profession</label>
           <Select
@@ -109,12 +106,10 @@ export default function ProfessionSelector({
           )}
         </div>
 
-        {/* Arrow Divider */}
         <div className="flex items-center justify-center">
           <ArrowRight className="h-6 w-6 text-muted-foreground" />
         </div>
 
-        {/* To Profession */}
         <div className="space-y-2">
           <label className="text-sm font-medium">Target Profession</label>
           <Select
@@ -145,7 +140,6 @@ export default function ProfessionSelector({
           )}
         </div>
 
-        {/* Find Path Button */}
         <Button
           onClick={handleFindPath}
           disabled={!canFindPath || isLoading}

@@ -58,7 +58,6 @@ export default function PathDetails({ learningPath }: PathDetailsProps) {
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
-        {/* Key Metrics */}
         <div className="grid grid-cols-2 gap-4">
           <div className="space-y-1">
             <div className="flex items-center text-sm text-muted-foreground">
@@ -89,7 +88,6 @@ export default function PathDetails({ learningPath }: PathDetailsProps) {
           </div>
         </div>
 
-        {/* Skills Gap */}
         <div className="space-y-2">
           <div className="flex items-center justify-between">
             <h4 className="text-sm font-medium">Skills to Acquire</h4>
@@ -102,7 +100,6 @@ export default function PathDetails({ learningPath }: PathDetailsProps) {
           </div>
         </div>
 
-        {/* Learning Steps */}
         <div className="space-y-3">
           <h4 className="text-sm font-medium">Learning Steps</h4>
           <div className="space-y-2 max-h-[400px] overflow-y-auto pr-2">
@@ -142,7 +139,6 @@ export default function PathDetails({ learningPath }: PathDetailsProps) {
           </div>
         </div>
 
-        {/* Milestones */}
         {learningPath.milestones.length > 0 && (
           <div className="space-y-3">
             <h4 className="text-sm font-medium">Milestones</h4>
@@ -165,7 +161,6 @@ export default function PathDetails({ learningPath }: PathDetailsProps) {
           </div>
         )}
 
-        {/* Transitions Summary */}
         {learningPath.transitions.length > 0 && (
           <div className="space-y-2 pt-4 border-t">
             <h4 className="text-sm font-medium">Key Transitions</h4>

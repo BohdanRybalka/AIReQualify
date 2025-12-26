@@ -37,7 +37,6 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-background to-muted/20">
-      {/* Header */}
       <header className="border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
@@ -74,9 +73,7 @@ export default function Home() {
         </div>
       </header>
 
-      {/* Main Content */}
       <main className="container mx-auto px-4 py-8">
-        {/* Introduction Banner */}
         {!learningPath && (
           <div className="mb-8 p-6 rounded-lg border bg-card">
             <div className="flex items-start gap-4">
@@ -111,16 +108,13 @@ export default function Home() {
           </div>
         )}
 
-        {/* Error Message */}
         {error && (
           <div className="mb-6 p-4 rounded-lg border border-destructive/50 bg-destructive/10 text-destructive">
             <p className="text-sm font-medium">{error}</p>
           </div>
         )}
 
-        {/* Main Grid Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          {/* Left Sidebar: Profession Selector */}
           <div className="lg:col-span-3">
             <ProfessionSelector
               onFindPath={handleFindPath}
@@ -128,18 +122,15 @@ export default function Home() {
             />
           </div>
 
-          {/* Center: Graph Visualization */}
           <div className="lg:col-span-6">
             <GraphVisualization learningPath={learningPath} />
           </div>
 
-          {/* Right Sidebar: Path Details */}
           <div className="lg:col-span-3">
             <PathDetails learningPath={learningPath} />
           </div>
         </div>
 
-        {/* Bottom Section: Radar Chart (if path exists) */}
         {learningPath && (
           <div className="mt-6">
             <SkillRadarChart learningPath={learningPath} />
@@ -147,12 +138,11 @@ export default function Home() {
         )}
       </main>
 
-      {/* Footer */}
       <footer className="mt-12 border-t bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container mx-auto px-4 py-6">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
             <p>
-              Master's Thesis Project - Computer Science • 2024/2025
+              Master&apos;s Thesis Project - Computer Science • 2024/2025
             </p>
             <p>
               Powered by{" "}

@@ -1,7 +1,3 @@
-/**
- * TypeScript types matching backend schemas
- */
-
 export interface Skill {
   id: string
   name: string
@@ -16,7 +12,7 @@ export interface Profession {
   id: string
   name: string
   description: string
-  required_skills: Record<string, string> // skill_id -> level
+  required_skills: Record<string, string>
   nice_to_have_skills: string[]
   industry: string
 }
@@ -79,7 +75,6 @@ export interface KnowledgeGraph {
   }
 }
 
-// React Flow types
 export interface FlowNode {
   id: string
   type?: string

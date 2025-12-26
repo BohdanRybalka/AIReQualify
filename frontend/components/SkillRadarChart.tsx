@@ -42,7 +42,6 @@ export default function SkillRadarChart({ learningPath }: SkillRadarChartProps) 
     )
   }
 
-  // Group skills by category
   const categoryMap = new Map<string, number>()
 
   learningPath.skill_details.forEach((skill) => {
@@ -50,14 +49,12 @@ export default function SkillRadarChart({ learningPath }: SkillRadarChartProps) 
     categoryMap.set(skill.category, count + 1)
   })
 
-  // Convert to chart data
   const chartData = Array.from(categoryMap.entries()).map(([category, count]) => ({
     category: category.replace("_", " ").toUpperCase(),
     skills: count,
-    max: Math.max(...Array.from(categoryMap.values())) + 2, // For scale
+    max: Math.max(...Array.from(categoryMap.values())) + 2,
   }))
 
-  // Calculate skill distribution
   const totalSkills = learningPath.skill_details.length
   const categoryStats = chartData.map((item) => ({
     ...item,
@@ -94,7 +91,6 @@ export default function SkillRadarChart({ learningPath }: SkillRadarChartProps) 
           </ResponsiveContainer>
         </div>
 
-        {/* Category Breakdown */}
         <div className="mt-6 space-y-3">
           <h4 className="text-sm font-medium">Category Breakdown</h4>
           <div className="grid grid-cols-2 gap-2">
@@ -114,7 +110,6 @@ export default function SkillRadarChart({ learningPath }: SkillRadarChartProps) 
           </div>
         </div>
 
-        {/* Additional Stats */}
         <div className="mt-6 p-4 rounded-lg bg-muted space-y-2">
           <div className="flex justify-between text-sm">
             <span className="text-muted-foreground">Total Skills:</span>

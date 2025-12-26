@@ -1,17 +1,3 @@
-"""
-Modern Mock Data for Intelligent Reskilling Pathfinding System (2024-2025 Edition).
-
-This dataset reflects ACTUAL industry trends as of 2024-2025:
-- Modern test automation (Playwright > Selenium)
-- TypeScript dominance in frontend/testing
-- Cloud-native architectures
-- AI/ML production systems
-- Modern data stacks
-
-Sources: LinkedIn Jobs, Stack Overflow Survey 2024, GitHub Trends,
-         Tech Company Job Postings (Google, Meta, Amazon, etc.)
-"""
-
 from uuid import UUID, uuid4
 from typing import List
 from backend.core.domain.models import Skill, Profession
@@ -20,10 +6,6 @@ from backend.core.domain.value_objects import (
     SkillCategory,
     ComplexityLevel,
 )
-
-# ============================================================================
-# TESTING & QA SKILLS (Modern 2024-2025)
-# ============================================================================
 
 manual_testing = Skill(
     id=UUID("10000000-0000-0000-0001-000000000001"),
@@ -109,10 +91,6 @@ api_testing_modern = Skill(
     prerequisites=[typescript_basics.id],
 )
 
-# ============================================================================
-# FRONTEND DEVELOPMENT (Modern Stack)
-# ============================================================================
-
 html_css_modern = Skill(
     id=UUID("10000000-0000-0000-0002-000000000001"),
     name="Modern HTML/CSS",
@@ -184,10 +162,6 @@ state_management_modern = Skill(
     prerequisites=[react_development.id],
 )
 
-# ============================================================================
-# BACKEND DEVELOPMENT (Modern Stacks)
-# ============================================================================
-
 python_backend = Skill(
     id=UUID("10000000-0000-0000-0003-000000000001"),
     name="Python for Backend Development",
@@ -258,10 +232,6 @@ graphql_api = Skill(
     prerequisites=[nodejs_backend.id],
 )
 
-# ============================================================================
-# CLOUD & DEVOPS (Modern Infrastructure)
-# ============================================================================
-
 docker_containers = Skill(
     id=UUID("10000000-0000-0000-0004-000000000001"),
     name="Docker & Containerization",
@@ -322,10 +292,6 @@ monitoring_observability = Skill(
     prerequisites=[kubernetes_orchestration.id],
 )
 
-# ============================================================================
-# DATA & ANALYTICS (Modern Stack)
-# ============================================================================
-
 sql_analytics = Skill(
     id=UUID("10000000-0000-0000-0005-000000000001"),
     name="SQL for Data Analysis",
@@ -385,10 +351,6 @@ tableau_powerbi = Skill(
     estimated_hours=60,
     prerequisites=[sql_analytics.id],
 )
-
-# ============================================================================
-# MACHINE LEARNING & AI (Production-Ready)
-# ============================================================================
 
 statistics_ml = Skill(
     id=UUID("10000000-0000-0000-0006-000000000001"),
@@ -451,10 +413,6 @@ llm_applications = Skill(
     prerequisites=[python_backend.id],
 )
 
-# ============================================================================
-# SOFT SKILLS & LEADERSHIP
-# ============================================================================
-
 agile_scrum = Skill(
     id=UUID("10000000-0000-0000-0007-000000000001"),
     name="Agile & Scrum Methodologies",
@@ -491,11 +449,6 @@ system_design = Skill(
     prerequisites=[],
 )
 
-# ============================================================================
-# PROFESSION DEFINITIONS (Modern 2024-2025)
-# ============================================================================
-
-# QA & Testing
 prof_manual_qa = Profession(
     id=UUID("20000000-0000-0000-0000-000000000001"),
     name="Manual QA Engineer",
@@ -525,7 +478,6 @@ prof_automation_qa = Profession(
     industry="Software Development",
 )
 
-# Frontend
 prof_frontend_dev = Profession(
     id=UUID("20000000-0000-0000-0000-000000000003"),
     name="Frontend Developer (React)",
@@ -555,7 +507,6 @@ prof_fullstack_dev = Profession(
     industry="Software Development",
 )
 
-# Backend
 prof_backend_python = Profession(
     id=UUID("20000000-0000-0000-0000-000000000005"),
     name="Backend Developer (Python)",
@@ -570,7 +521,6 @@ prof_backend_python = Profession(
     industry="Software Development",
 )
 
-# DevOps
 prof_devops_engineer = Profession(
     id=UUID("20000000-0000-0000-0000-000000000006"),
     name="DevOps Engineer",
@@ -587,7 +537,6 @@ prof_devops_engineer = Profession(
     industry="Cloud & Infrastructure",
 )
 
-# Data
 prof_data_analyst = Profession(
     id=UUID("20000000-0000-0000-0000-000000000007"),
     name="Data Analyst",
@@ -632,7 +581,6 @@ prof_ml_engineer = Profession(
     industry="AI & Machine Learning",
 )
 
-# AI
 prof_ai_engineer = Profession(
     id=UUID("20000000-0000-0000-0000-000000000010"),
     name="AI Engineer (LLM Focus)",
@@ -647,39 +595,27 @@ prof_ai_engineer = Profession(
     industry="AI & Machine Learning",
 )
 
-# ============================================================================
-# Data Access Functions
-# ============================================================================
 
 def get_all_skills() -> List[Skill]:
-    """Return all modern skills."""
     return [
-        # Testing
         manual_testing, typescript_basics, playwright_automation,
         cypress_testing, github_actions_ci, test_automation_architecture,
         api_testing_modern,
-        # Frontend
         html_css_modern, javascript_es6, react_development,
         nextjs_framework, tailwind_css, state_management_modern,
-        # Backend
         python_backend, fastapi_framework, nodejs_backend,
         postgresql_database, redis_caching, graphql_api,
-        # Cloud & DevOps
         docker_containers, kubernetes_orchestration, aws_cloud,
         terraform_iac, monitoring_observability,
-        # Data & Analytics
         sql_analytics, python_data_analysis, data_visualization_modern,
         dbt_data_transformation, tableau_powerbi,
-        # ML & AI
         statistics_ml, machine_learning_basics, deep_learning_pytorch,
         mlops_production, llm_applications,
-        # Soft Skills
         agile_scrum, technical_communication, system_design,
     ]
 
 
 def get_all_professions() -> List[Profession]:
-    """Return all modern professions."""
     return [
         prof_manual_qa,
         prof_automation_qa,
@@ -695,12 +631,10 @@ def get_all_professions() -> List[Profession]:
 
 
 def get_profession_by_id(profession_id: UUID) -> Profession:
-    """Get specific profession by ID."""
     professions = {p.id: p for p in get_all_professions()}
     return professions.get(profession_id)
 
 
 def get_skill_by_id(skill_id: UUID) -> Skill:
-    """Get specific skill by ID."""
     skills = {s.id: s for s in get_all_skills()}
     return skills.get(skill_id)

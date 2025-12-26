@@ -1,12 +1,3 @@
-"""
-API Routes for Skills.
-
-Endpoints:
-- GET /skills: List all skills
-- GET /skills/{id}: Get specific skill
-- GET /skills/category/{category}: Filter by category
-"""
-
 from fastapi import APIRouter, HTTPException, Depends
 from typing import List
 from uuid import UUID
@@ -22,7 +13,6 @@ router = APIRouter(prefix="/skills", tags=["Skills"])
 
 
 def skill_to_response(skill: Skill) -> SkillResponse:
-    """Convert domain model to API response."""
     return SkillResponse(
         id=str(skill.id),
         name=skill.name,
@@ -43,12 +33,6 @@ def skill_to_response(skill: Skill) -> SkillResponse:
 def list_skills(
     repository: SkillRepository = Depends(get_skill_repository),
 ) -> SkillListResponse:
-    """
-    Get all skills.
-
-    Returns:
-        SkillListResponse: List of all skills with metadata
-    """
     skills = repository.get_all()
     skill_responses = [skill_to_response(skill) for skill in skills]
 
@@ -68,18 +52,6 @@ def get_skill(
     skill_id: str,
     repository: SkillRepository = Depends(get_skill_repository),
 ) -> SkillResponse:
-    """
-    Get specific skill by ID.
-
-    Args:
-        skill_id: UUID of the skill
-
-    Returns:
-        SkillResponse: Skill details
-
-    Raises:
-        HTTPException: 404 if skill not found
-    """
     try:
         skill_uuid = UUID(skill_id)
     except ValueError:
@@ -105,15 +77,6 @@ def get_skills_by_category(
     category: str,
     repository: SkillRepository = Depends(get_skill_repository),
 ) -> SkillListResponse:
-    """
-    Get skills filtered by category.
-
-    Args:
-        category: Category name (e.g., 'programming', 'testing')
-
-    Returns:
-        SkillListResponse: Filtered skill list
-    """
     skills = repository.get_by_category(category)
     skill_responses = [skill_to_response(skill) for skill in skills]
 

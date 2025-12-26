@@ -5,9 +5,6 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
 }
 
-/**
- * Get color class for skill category
- */
 export function getCategoryColor(category: string): string {
   const colorMap: Record<string, string> = {
     programming: "bg-blue-500",
@@ -24,9 +21,6 @@ export function getCategoryColor(category: string): string {
   return colorMap[category] || "bg-gray-500"
 }
 
-/**
- * Get border color for skill category
- */
 export function getCategoryBorderColor(category: string): string {
   const colorMap: Record<string, string> = {
     programming: "border-blue-500",
@@ -43,9 +37,6 @@ export function getCategoryBorderColor(category: string): string {
   return colorMap[category] || "border-gray-500"
 }
 
-/**
- * Format weeks to human-readable string
- */
 export function formatDuration(weeks: number): string {
   if (weeks < 4) {
     return `${weeks.toFixed(1)} weeks`
@@ -54,16 +45,10 @@ export function formatDuration(weeks: number): string {
   return `${months} months (${weeks.toFixed(0)} weeks)`
 }
 
-/**
- * Format coherence score to percentage
- */
 export function formatCoherence(coherence: number): string {
   return `${(coherence * 100).toFixed(0)}%`
 }
 
-/**
- * Get coherence quality label
- */
 export function getCoherenceQuality(coherence: number): {
   label: string
   color: string

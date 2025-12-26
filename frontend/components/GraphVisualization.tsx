@@ -33,14 +33,11 @@ export default function GraphVisualization({
   const [edges, setEdges, onEdgesChange] = useEdgesState([])
   const [graphStats, setGraphStats] = useState<KnowledgeGraph['stats'] | null>(null)
 
-  // Convert backend graph to React Flow format
   const buildFlowGraph = useCallback(
     (graph: KnowledgeGraph, path?: LearningPath) => {
-      // Create a Set of skill IDs in the path for quick lookup
       const pathSkillIds = new Set(path?.skill_sequence || [])
       const pathEdges = new Set<string>()
 
-      // Build path edges Set
       if (path && path.skill_sequence.length > 1) {
         for (let i = 0; i < path.skill_sequence.length - 1; i++) {
           const edgeId = `${path.skill_sequence[i]}-${path.skill_sequence[i + 1]}`
@@ -48,7 +45,6 @@ export default function GraphVisualization({
         }
       }
 
-      // Layout: Force-directed simulation (simple grid for MVP)
       const columns = Math.ceil(Math.sqrt(graph.nodes.length))
       const cellWidth = 200
       const cellHeight = 150
@@ -66,7 +62,7 @@ export default function GraphVisualization({
           id: node.id,
           type: "default",
           position: {
-            x: col * cellWidth + Math.random() * 50, // Add slight randomness
+            x: col * cellWidth + Math.random() * 50,
             y: row * cellHeight + Math.random() * 50,
           },
           data: {
@@ -80,12 +76,12 @@ export default function GraphVisualization({
           style: {
             background: isInPath
               ? isStart
-                ? "#10b981" // green for start
+                ? "#10b981"
                 : isGoal
-                ? "#f59e0b" // amber for goal
-                : "#3b82f6" // blue for path
-              : "#ffffff", // white background for non-path nodes
-            color: isInPath ? "#fff" : "#1e293b", // white for path, dark for others
+                ? "#f59e0b"
+                : "#3b82f6"
+              : "#ffffff",
+            color: isInPath ? "#fff" : "#1e293b",
             border: isInPath
               ? "3px solid #1e40af"
               : `2px solid ${getCategoryColor(node.category).replace("bg-", "#")}`,
@@ -134,7 +130,6 @@ export default function GraphVisualization({
     [setNodes, setEdges, highlightPath]
   )
 
-  // Load knowledge graph on mount
   useEffect(() => {
     async function loadGraph() {
       try {
@@ -149,9 +144,8 @@ export default function GraphVisualization({
     }
 
     loadGraph()
-  }, []) // Only on mount
+  }, [buildFlowGraph, learningPath])
 
-  // Update graph when learningPath changes
   useEffect(() => {
     if (!loading && learningPath) {
       api.getKnowledgeGraph().then((graph) => {
@@ -160,11 +154,8 @@ export default function GraphVisualization({
     }
   }, [learningPath, buildFlowGraph, loading])
 
-  // Custom node component with tooltip
   const nodeTypes = useMemo(
-    () => ({
-      // Can add custom node types here if needed
-    }),
+    () => ({}),
     []
   )
 

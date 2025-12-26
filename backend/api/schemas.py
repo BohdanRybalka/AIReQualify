@@ -1,35 +1,16 @@
-"""
-API Schemas (Request/Response models).
-
-These Pydantic models define the API contract for the frontend.
-They are separate from domain models to allow independent evolution
-of API and business logic.
-
-Benefits:
-1. API versioning without changing domain
-2. Automatic validation and documentation
-3. Clear API contracts
-"""
-
 from pydantic import BaseModel, Field
 from typing import List, Optional
 from uuid import UUID
 
 
-# ============================================================================
-# Skill Schemas
-# ============================================================================
-
 class SkillResponse(BaseModel):
-    """Skill data returned to clients."""
-
-    id: str  # UUID as string for JSON compatibility
+    id: str
     name: str
     description: str
     category: str
     complexity: str
     estimated_hours: int
-    prerequisites: List[str] = []  # List of skill IDs
+    prerequisites: List[str] = []
 
     class Config:
         json_schema_extra = {
@@ -46,23 +27,15 @@ class SkillResponse(BaseModel):
 
 
 class SkillListResponse(BaseModel):
-    """List of skills."""
-
     skills: List[SkillResponse]
     total: int
 
 
-# ============================================================================
-# Profession Schemas
-# ============================================================================
-
 class ProfessionResponse(BaseModel):
-    """Profession data returned to clients."""
-
     id: str
     name: str
     description: str
-    required_skills: dict[str, str]  # skill_id -> skill_level
+    required_skills: dict[str, str]
     nice_to_have_skills: List[str]
     industry: str
 
@@ -83,19 +56,11 @@ class ProfessionResponse(BaseModel):
 
 
 class ProfessionListResponse(BaseModel):
-    """List of professions."""
-
     professions: List[ProfessionResponse]
     total: int
 
 
-# ============================================================================
-# Learning Path Schemas
-# ============================================================================
-
 class SkillTransitionResponse(BaseModel):
-    """Details of a single transition in the path."""
-
     from_skill_id: str
     from_skill_name: str
     to_skill_id: str
@@ -108,23 +73,19 @@ class SkillTransitionResponse(BaseModel):
 
 
 class MilestoneResponse(BaseModel):
-    """Progress milestone in learning path."""
-
     position: int
-    skills: List[str]  # Skill IDs
+    skills: List[str]
     description: str
 
 
 class LearningPathResponse(BaseModel):
-    """Complete learning path with all details."""
-
     id: str
     from_profession_id: str
     from_profession_name: str
     to_profession_id: str
     to_profession_name: str
-    skill_sequence: List[str]  # Skill IDs in order
-    skill_details: List[SkillResponse]  # Full skill objects for display
+    skill_sequence: List[str]
+    skill_details: List[SkillResponse]
     transitions: List[SkillTransitionResponse]
     total_estimated_weeks: float
     total_cost: float = Field(..., description="Lower is better")
@@ -149,13 +110,7 @@ class LearningPathResponse(BaseModel):
         }
 
 
-# ============================================================================
-# Request Schemas
-# ============================================================================
-
 class FindPathRequest(BaseModel):
-    """Request to find learning path between professions."""
-
     from_profession_id: str = Field(..., description="Current profession UUID")
     to_profession_id: str = Field(..., description="Target profession UUID")
     max_path_length: Optional[int] = Field(
@@ -173,38 +128,26 @@ class FindPathRequest(BaseModel):
 
 
 class FindSkillPathRequest(BaseModel):
-    """Request to find path between two skills."""
-
     from_skill_id: str = Field(..., description="Starting skill UUID")
     to_skill_id: str = Field(..., description="Target skill UUID")
     max_path_length: Optional[int] = Field(None, ge=2, le=15)
 
 
-# ============================================================================
-# Graph Visualization Schemas
-# ============================================================================
-
 class GraphNodeResponse(BaseModel):
-    """Node in knowledge graph for visualization."""
-
     id: str
-    label: str  # Skill name
+    label: str
     category: str
     complexity: str
 
 
 class GraphEdgeResponse(BaseModel):
-    """Edge in knowledge graph for visualization."""
-
-    source: str  # Source skill ID
-    target: str  # Target skill ID
+    source: str
+    target: str
     weight: float
     similarity: float
 
 
 class KnowledgeGraphResponse(BaseModel):
-    """Full graph for visualization."""
-
     nodes: List[GraphNodeResponse]
     edges: List[GraphEdgeResponse]
     stats: dict
@@ -223,13 +166,7 @@ class KnowledgeGraphResponse(BaseModel):
         }
 
 
-# ============================================================================
-# Error Schemas
-# ============================================================================
-
 class ErrorResponse(BaseModel):
-    """Standard error response."""
-
     error: str
     detail: Optional[str] = None
     code: Optional[str] = None
